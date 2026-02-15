@@ -36,6 +36,33 @@ pip install opencv-contrib-python
 5. `PYTHONPATH=./V380_Python.git  python -m V380_complete_public`
 
 
+
+## OpenClaw readiness
+
+This repo is a good starting point for OpenClaw camera access because it already supports:
+
+- RTSP video streaming
+- ONVIF PTZ control via HTTP POST XML commands
+
+Before uploading/running in OpenClaw, make sure you:
+
+1. Avoid hardcoding credentials; pass connection values with CLI flags or environment variables.
+2. Keep the camera on a private network/VPN (do **not** expose ONVIF/RTSP directly to the public internet).
+3. Use the configurable script entrypoint:
+
+```bash
+python V380_complete_public.py \
+  --host 197.245.110.111
+# no --username/--password needed for cameras without auth
+```
+
+Environment-variable alternative:
+
+```bash
+V380_HOST=197.245.110.111 \
+python V380_complete_public.py
+```
+
 ## Usage
 
 Press the followimg keys:-
